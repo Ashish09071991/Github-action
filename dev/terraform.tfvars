@@ -27,16 +27,16 @@ vnetworks = {
   }
 }
 subnets = {
-    snet1 ={
-   name = "frontendsubnet"
+  snet1 = {
+    name                 = "frontendsubnet"
     virtual_network_name = "coca_vnet"
-    resource_group_name = "rg-coca"
-    address_prefixes = ["10.0.0.0/24"]
-    }
-    snet2 ={
-   name = "backenedsubnet"
+    resource_group_name  = "rg-coca"
+    address_prefixes     = ["10.0.0.0/24"]
+  }
+  snet2 = {
+    name                 = "backenedsubnet"
     virtual_network_name = "cola_vnet"
-    resource_group_name = "rg-cola"
-    address_prefixes = ["10.56.0.0/24"]
-    }
+    resource_group_name  = "rg-cola"
+    address_prefixes     = ["10.56.0.0/24"]
+  }
 }
