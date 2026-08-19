@@ -31,9 +31,9 @@ jobs:
         working-directory: dev
 
     env:
-      ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID || vars.AZURE_CLIENT_ID || 'f1cd33d6-0c5e-4c2d-8043-26bfd2fa4626' }}
-      ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID || vars.AZURE_TENANT_ID || 'ced5781c-1212-48f2-8dde-57e09383d9ee' }}
-      ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID || vars.AZURE_SUBSCRIPTION_ID || '159a3e1a-9b1c-4856-b0f1-79835fcb99f0' }}
+      ARM_CLIENT_ID: "f1cd33d6-0c5e-4c2d-8043-26bfd2fa4626"
+      ARM_TENANT_ID: "ced5781c-1212-48f2-8dde-57e09383d9ee"
+      ARM_SUBSCRIPTION_ID: "159a3e1a-9b1c-4856-b0f1-79835fcb99f0"
       ARM_USE_OIDC: "true"
 
     steps:
@@ -46,7 +46,6 @@ jobs:
           client-id: ${{ env.ARM_CLIENT_ID }}
           tenant-id: ${{ env.ARM_TENANT_ID }}
           subscription-id: ${{ env.ARM_SUBSCRIPTION_ID }}
-          allow-no-subscriptions: true
 
       - name: Verify Azure Login
         run: az account show
@@ -83,9 +82,9 @@ jobs:
         working-directory: dev
 
     env:
-      ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID || vars.AZURE_CLIENT_ID || 'f1cd33d6-0c5e-4c2d-8043-26bfd2fa4626' }}
-      ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID || vars.AZURE_TENANT_ID || 'ced5781c-1212-48f2-8dde-57e09383d9ee' }}
-      ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID || vars.AZURE_SUBSCRIPTION_ID || '159a3e1a-9b1c-4856-b0f1-79835fcb99f0' }}
+      ARM_CLIENT_ID: "f1cd33d6-0c5e-4c2d-8043-26bfd2fa4626"
+      ARM_TENANT_ID: "ced5781c-1212-48f2-8dde-57e09383d9ee"
+      ARM_SUBSCRIPTION_ID: "159a3e1a-9b1c-4856-b0f1-79835fcb99f0"
       ARM_USE_OIDC: "true"
 
     steps:
@@ -98,7 +97,6 @@ jobs:
           client-id: ${{ env.ARM_CLIENT_ID }}
           tenant-id: ${{ env.ARM_TENANT_ID }}
           subscription-id: ${{ env.ARM_SUBSCRIPTION_ID }}
-          allow-no-subscriptions: true
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
