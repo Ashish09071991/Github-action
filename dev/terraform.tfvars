@@ -7,6 +7,10 @@ rgname = {
     name     = "rg-cola"
     location = "westus"
   }
+  rg2 = {
+    name     = "rg-chintu"
+    location = "westus"
+  }
 }
 vnetworks = {
   vnet1 = {
