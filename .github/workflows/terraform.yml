@@ -1,43 +1,47 @@
-
-name: Terraform dev
-
+name: Terraform CI/CD
 on:
   push:
     branches:
-      - features/ashish
+      - main
+      - 'feature/**'
+
+  pull_request:
+    branches:
+      - main
 
 permissions:
   id-token: write
   contents: read
 
 jobs:
-  terraform:
-    name: Terraform dev Plan
+
+  terraform-plan:
+
+    name: Terraform Scan and Plan
+
     runs-on: ubuntu-latest
 
-    defaults:
-      run:
-        working-directory: dev
-
-    env:
-      ARM_CLIENT_ID: f1cd33d6-0c5e-4c2d-8043-26bfd2fa4626
-      ARM_TENANT_ID: ced5781c-1212-48f2-8dde-57e09383d9ee
-      ARM_SUBSCRIPTION_ID: 159a3e1a-9b1c-4856-b0f1-79835fcb99f0
-      ARM_USE_OIDC: "true"
-
     steps:
+
       - name: Checkout Code
         uses: actions/checkout@v4
+
+      - name: Azure Login - OIDC
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Verify Azure Login
+        run: |
+          az account show
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
 
-      - name: Azure Login
-        uses: azure/login@v2
-        with:
-          client-id: f1cd33d6-0c5e-4c2d-8043-26bfd2fa4626
-          tenant-id: ced5781c-1212-48f2-8dde-57e09383d9ee
-          allow-no-subscriptions: true
+      - name: Terraform Format Check
+        run: terraform fmt -check -recursive
 
       - name: Terraform Init
         run: terraform init
@@ -46,4 +50,50 @@ jobs:
         run: terraform validate
 
       - name: Terraform Plan
-        run: terraform plan
+        run: terraform plan -out=tfplan
+
+      - name: Upload Terraform Plan
+        uses: actions/upload-artifact@v4
+        with:
+          name: terraform-plan
+          path: tfplan
+
+
+  terraform-apply:
+
+    name: Terraform Apply
+
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+
+    needs: terraform-plan
+
+    runs-on: ubuntu-latest
+
+    environment:
+      name: production
+
+    steps:
+
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Azure Login - OIDC
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform Init
+        run: terraform init
+
+      - name: Download Terraform Plan
+        uses: actions/download-artifact@v4
+        with:
+          name: terraform-plan
+
+      - name: Terraform Apply
+        run: terraform apply -auto-approve tfplan
