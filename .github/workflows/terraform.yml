@@ -1,13 +1,10 @@
-art-wtvv-yzj
 
-Sujeet Kumar
-8:11 PM
-name: Terraform Prod
+name: Terraform dev
 
 on:
   push:
     branches:
-      - features/sujeet
+      - features/ashish
 
 permissions:
   id-token: write
@@ -15,12 +12,12 @@ permissions:
 
 jobs:
   terraform:
-    name: Terraform Prod Plan
+    name: Terraform dev Plan
     runs-on: ubuntu-latest
 
     defaults:
       run:
-        working-directory: ./environment/prod
+        working-directory: dev
 
     env:
       ARM_CLIENT_ID: f1cd33d6-0c5e-4c2d-8043-26bfd2fa4626
